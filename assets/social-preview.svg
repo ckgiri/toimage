@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#431407"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.18" cy="0.25" r="0.6">
+      <stop offset="0" stop-color="#f97316" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#f97316" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#fff" stroke-opacity=".05"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <rect width="1280" height="640" fill="url(#grid)"/>
+  <rect width="1280" height="640" fill="url(#glow)"/>
+
+  <g transform="translate(84 70) scale(3.3)">
+    <rect x="2" y="2" width="60" height="60" rx="14" fill="#c2410c"/>
+    <rect x="12" y="14" width="40" height="36" rx="6" fill="none" stroke="#fff" stroke-width="4"/>
+    <circle cx="40" cy="25" r="4" fill="#fff"/>
+    <path d="M14 46l12-13 9 9 6-6 10 10" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+
+  <g font-family="Figtree, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+    <text x="96" y="440" font-size="104" font-weight="800" letter-spacing="-2" fill="#fff">toimage</text>
+    <text x="98" y="500" font-size="40" font-weight="600" fill="#ffedd5">Turn anything on a page into an image</text>
+    <text x="98" y="566" font-size="27" font-weight="400" fill="#fdba74">SVG · canvas · img · video · Blob · URL · HTML · PNG, JPEG, WebP · any size</text>
+  </g>
+
+  <g font-family="Consolas, 'SFMono-Regular', Menlo, monospace" font-size="22" xml:space="preserve">
+    <rect x="640" y="78" width="590" height="250" rx="12" fill="#fff" fill-opacity=".07" stroke="#fff" stroke-opacity=".14"/>
+    <text x="664" y="122" fill="#fdba74">import <tspan fill="#fff">{ toImage }</tspan> from <tspan fill="#fde68a">'toimage'</tspan>;</text>
+    <text x="664" y="180" fill="#fdba74">const <tspan fill="#fff">png = await toImage(svg);</tspan></text>
+    <text x="664" y="212" fill="#94a3b8">// a PNG Blob, sharp at any size</text>
+    <text x="664" y="270" fill="#fff">toImage<tspan fill="#fdba74">(canvas, { width: 400 })</tspan>;</text>
+    <text x="664" y="302" fill="#94a3b8">// resized, aspect ratio kept</text>
+  </g>
+</svg>

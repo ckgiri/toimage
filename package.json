@@ -1,0 +1,99 @@
+{
+  "name": "toimage",
+  "version": "1.0.0",
+  "description": "Turn anything on a web page into an image: SVG, canvas, img, video frames, Blobs, URLs and (with html2shot) HTML elements. PNG, JPEG or WebP, any size, sharp, one call. Tiny, zero dependencies.",
+  "keywords": [
+    "to-image",
+    "image",
+    "svg-to-png",
+    "svg-to-image",
+    "canvas-to-image",
+    "canvas-to-blob",
+    "html-to-image",
+    "screenshot",
+    "png",
+    "jpeg",
+    "webp",
+    "download-image",
+    "convert-image",
+    "resize-image"
+  ],
+  "homepage": "https://github.com/ckgiri/toimage#readme",
+  "bugs": {
+    "url": "https://github.com/ckgiri/toimage/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ckgiri/toimage.git"
+  },
+  "funding": "https://github.com/sponsors/ckgiri",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "./dist/toimage.global.js",
+    "./dist/html.js"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./html": {
+      "types": "./dist/html.d.ts",
+      "default": "./dist/html.js"
+    },
+    "./global": "./dist/toimage.global.js",
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "unpkg": "./dist/toimage.global.js",
+  "jsdelivr": "./dist/toimage.global.js",
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/clean.mjs && tsc -p tsconfig.json && node scripts/build-global.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "npm run build && node --test \"test/*.test.js\"",
+    "test:coverage": "npm run build && node --test --experimental-test-coverage --test-coverage-include=\"dist/layout.js\" --test-coverage-include=\"dist/svg.js\" --test-coverage-include=\"dist/resources.js\" --test-coverage-lines=95 --test-coverage-branches=90 --test-coverage-functions=100 \"test/*.test.js\"",
+    "test:browser": "npm run build && node test/browser/run.mjs",
+    "size": "npm run build && node scripts/size.mjs",
+    "check:package": "npm run build && publint --strict && attw --pack . --profile esm-only --exclude-entrypoints global",
+    "check": "npm run lint && npm run format:check && npm run typecheck && npm run test:coverage && npm run size && npm run check:package",
+    "prepublishOnly": "npm run check",
+    "docs": "npm run build && node scripts/docs.mjs"
+  },
+  "peerDependencies": {
+    "html2shot": ">=1.0.0"
+  },
+  "peerDependenciesMeta": {
+    "html2shot": {
+      "optional": true
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
+    "@eslint/js": "^10.0.1",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.16.0",
+    "jsdom": "^31.0.1",
+    "playwright-core": "^1.65.2",
+    "prettier": "^3.10.2",
+    "publint": "^0.3.25",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0"
+  },
+  "overrides": {
+    "tinyexec": "1.4.0"
+  }
+}

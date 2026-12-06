@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>toimage: live demo</title>
+    <meta
+      name="description"
+      content="Try toimage live: turn SVG, canvas, images and more into PNG, JPEG or WebP in the browser, at any size."
+    />
+    <link rel="icon" href="https://raw.githubusercontent.com/ckgiri/toimage/main/assets/logo.svg" />
+    <style>
+      :root {
+        --accent: #c2410c;
+        --accent-soft: #fff7ed;
+        --text: #0f172a;
+        --muted: #64748b;
+        --line: #e2e8f0;
+        --bg: #f8fafc;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          16px/1.6 system-ui,
+          -apple-system,
+          'Segoe UI',
+          sans-serif;
+        color: var(--text);
+        background: var(--bg);
+      }
+      header {
+        background: linear-gradient(135deg, #431407, #c2410c);
+        color: #fff;
+        padding: 40px 20px 32px;
+        text-align: center;
+      }
+      header img {
+        width: 64px;
+        height: 64px;
+      }
+      header h1 {
+        margin: 8px 0 4px;
+        font-size: 40px;
+        letter-spacing: -1px;
+      }
+      header p {
+        margin: 0 auto;
+        max-width: 640px;
+        color: #fed7aa;
+      }
+      header nav {
+        margin-top: 16px;
+        display: flex;
+        gap: 16px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      header a {
+        color: #fff;
+        font-weight: 600;
+      }
+      main {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 24px 20px 60px;
+        display: grid;
+        grid-template-columns: 340px 1fr;
+        gap: 24px;
+        align-items: start;
+      }
+      @media (max-width: 860px) {
+        main {
+          grid-template-columns: 1fr;
+        }
+      }
+      .card {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 20px;
+      }
+      .stack > * + * {
+        margin-top: 24px;
+      }
+      h2 {
+        margin: 0 0 12px;
+        font-size: 18px;
+      }
+      label {
+        display: block;
+        font-size: 14px;
+        font-weight: 600;
+        margin: 12px 0 4px;
+      }
+      select,
+      input[type='number'],
+      input[type='text'],
+      textarea {
+        width: 100%;
+        font: inherit;
+        font-size: 14px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 7px 10px;
+        background: #fff;
+      }
+      textarea {
+        min-height: 120px;
+        font:
+          13px/1.5 Consolas,
+          'SFMono-Regular',
+          Menlo,
+          monospace;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      button {
+        font: inherit;
+        font-weight: 600;
+        border: 0;
+        border-radius: 8px;
+        padding: 10px 16px;
+        cursor: pointer;
+        background: var(--accent);
+        color: #fff;
+      }
+      button.secondary {
+        background: #fff;
+        color: var(--accent);
+        border: 1px solid var(--accent);
+      }
+      .actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 16px;
+        flex-wrap: wrap;
+      }
+      .sources {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 12px;
+      }
+      .source {
+        border: 2px solid var(--line);
+        border-radius: 10px;
+        padding: 10px;
+        cursor: pointer;
+        text-align: center;
+        font-size: 14px;
+        background: #fff;
+        color: var(--text);
+        font-weight: 500;
+      }
+      .source[aria-pressed='true'] {
+        border-color: var(--accent);
+        background: var(--accent-soft);
+      }
+      .source svg,
+      .source canvas,
+      .source img {
+        display: block;
+        margin: 0 auto 6px;
+        max-width: 100%;
+        height: 80px;
+      }
+      .result {
+        min-height: 160px;
+        display: grid;
+        place-items: center;
+        border-radius: 10px;
+        background: repeating-conic-gradient(#f1f5f9 0 25%, #fff 0 50%) 0 0 / 20px 20px;
+        padding: 12px;
+      }
+      .result img {
+        max-width: 100%;
+        max-height: 420px;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+      }
+      .info {
+        font:
+          13px/1.5 Consolas,
+          'SFMono-Regular',
+          Menlo,
+          monospace;
+        color: var(--muted);
+        margin-top: 10px;
+      }
+      pre {
+        margin: 0;
+        padding: 12px;
+        border-radius: 8px;
+        background: #0f172a;
+        color: #e2e8f0;
+        font:
+          13px/1.5 Consolas,
+          'SFMono-Regular',
+          Menlo,
+          monospace;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+      .note {
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .error {
+        color: #b91c1c;
+        font-weight: 600;
+      }
+      .chart .bar {
+        fill: var(--accent);
+      }
+    </style>
+    <script src="toimage.global.js"></script>
+  </head>
+  <body>
+    <header>
+      <img src="https://raw.githubusercontent.com/ckgiri/toimage/main/assets/logo-dark.svg" alt="" />
+      <h1>toimage</h1>
+      <p>Turn SVG, canvas, images and more into PNG, JPEG or WebP, right in the browser, at any size.</p>
+      <nav>
+        <a href="https://github.com/ckgiri/toimage">GitHub</a>
+        <a href="https://www.npmjs.com/package/toimage">npm</a>
+        <a href="https://github.com/ckgiri/toimage#readme">Docs</a>
+      </nav>
+    </header>
+
+    <main>
+      <aside class="card">
+        <h2>Options</h2>
+        <form id="options">
+          <label for="type">Type</label>
+          <select id="type" name="type">
+            <option value="image/png">PNG</option>
+            <option value="image/jpeg">JPEG</option>
+            <option value="image/webp">WebP</option>
+          </select>
+          <div class="row">
+            <div>
+              <label for="width">Width</label>
+              <input id="width" name="width" type="number" min="1" placeholder="auto" />
+            </div>
+            <div>
+              <label for="height">Height</label>
+              <input id="height" name="height" type="number" min="1" placeholder="auto" />
+            </div>
+          </div>
+          <label for="fit">Fit (when both are set)</label>
+          <select id="fit" name="fit">
+            <option value="contain">contain: fit inside, letterbox</option>
+            <option value="cover">cover: fill, crop the edges</option>
+            <option value="fill">fill: stretch</option>
+            <option value="inside">inside: fit inside, no letterbox</option>
+          </select>
+          <div class="row">
+            <div>
+              <label for="scale">Scale</label>
+              <input id="scale" name="scale" type="number" min="0.1" step="0.5" value="2" />
+            </div>
+            <div>
+              <label for="quality">Quality</label>
+              <input id="quality" name="quality" type="number" min="0" max="1" step="0.05" placeholder="default" />
+            </div>
+          </div>
+          <label for="background">Background</label>
+          <input id="background" name="background" type="text" placeholder="none (JPEG: white)" />
+        </form>
+        <div class="actions">
+          <button type="button" id="convert">Convert</button>
+          <button type="button" class="secondary" id="download">Download</button>
+        </div>
+        <p class="code-title note" style="margin-top: 16px">The code for these options</p>
+        <pre id="code"></pre>
+      </aside>
+
+      <div class="stack">
+        <section class="card">
+          <h2>1. Pick something to convert</h2>
+          <div class="sources" id="sources">
+            <button type="button" class="source" data-source="svg" aria-pressed="true">
+              <svg id="chart" class="chart" viewBox="0 0 120 80" role="img" aria-label="Bar chart">
+                <rect class="bar" x="10" y="40" width="18" height="30" rx="3" />
+                <rect class="bar" x="36" y="20" width="18" height="50" rx="3" />
+                <rect class="bar" x="62" y="30" width="18" height="40" rx="3" />
+                <rect class="bar" x="88" y="10" width="18" height="60" rx="3" />
+                <line x1="4" y1="72" x2="116" y2="72" stroke="#94a3b8" stroke-width="2" />
+              </svg>
+              An &lt;svg&gt; on the page
+            </button>
+            <button type="button" class="source" data-source="canvas" aria-pressed="false">
+              <canvas id="canvas" width="240" height="160"></canvas>
+              A canvas drawing
+            </button>
+            <button type="button" class="source" data-source="markup" aria-pressed="false">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#c2410c"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M8 6l-6 6 6 6M16 6l6 6-6 6" />
+              </svg>
+              SVG markup (edit below)
+            </button>
+          </div>
+          <label for="markup">SVG markup</label>
+          <textarea id="markup">
+&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"&gt;
+  &lt;defs&gt;&lt;linearGradient id="g" x2="1" y2="1"&gt;&lt;stop stop-color="#fb923c"/&gt;&lt;stop offset="1" stop-color="#c2410c"/&gt;&lt;/linearGradient&gt;&lt;/defs&gt;
+  &lt;circle cx="50" cy="50" r="45" fill="url(#g)"/&gt;
+  &lt;text x="50" y="58" font-size="22" text-anchor="middle" fill="#fff" font-family="system-ui"&gt;toimage&lt;/text&gt;
+&lt;/svg&gt;</textarea>
+        </section>
+
+        <section class="card">
+          <h2>2. The image</h2>
+          <div class="result" id="result"><span class="note">Press Convert.</span></div>
+          <div class="info" id="info"></div>
+        </section>
+
+        <p class="note">
+          Everything runs in your browser; nothing is uploaded. HTML elements can be converted too, with
+          <a href="https://www.npmjs.com/package/html2shot">html2shot</a> installed.
+        </p>
+      </div>
+    </main>
+
+    <script>
+      const form = document.getElementById('options');
+      const result = document.getElementById('result');
+      const info = document.getElementById('info');
+      let source = 'svg';
+      let lastUrl;
+
+      // Draw something on the demo canvas.
+      const ctx = document.getElementById('canvas').getContext('2d');
+      const sky = ctx.createLinearGradient(0, 0, 0, 160);
+      sky.addColorStop(0, '#fed7aa');
+      sky.addColorStop(1, '#fb923c');
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, 240, 160);
+      ctx.fillStyle = '#fff7ed';
+      ctx.beginPath();
+      ctx.arc(170, 60, 26, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#7c2d12';
+      ctx.beginPath();
+      ctx.moveTo(0, 160);
+      ctx.lineTo(70, 80);
+      ctx.lineTo(130, 140);
+      ctx.lineTo(180, 100);
+      ctx.lineTo(240, 160);
+      ctx.fill();
+
+      document.querySelectorAll('.source').forEach((button) =>
+        button.addEventListener('click', () => {
+          source = button.dataset.source;
+          document.querySelectorAll('.source').forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+          convert();
+        }),
+      );
+
+      function input() {
+        if (source === 'svg') return document.getElementById('chart');
+        if (source === 'canvas') return document.getElementById('canvas');
+        return document.getElementById('markup').value;
+      }
+
+      function options() {
+        const data = Object.fromEntries(new FormData(form));
+        const options = { type: data.type };
+        if (data.width) options.width = Number(data.width);
+        if (data.height) options.height = Number(data.height);
+        if (data.width && data.height && data.fit !== 'contain') options.fit = data.fit;
+        if (data.scale && Number(data.scale) !== 1) options.scale = Number(data.scale);
+        if (data.quality) options.quality = Number(data.quality);
+        if (data.background) options.backgroundColor = data.background;
+        return options;
+      }
+
+      function showCode(o) {
+        const what = { svg: 'svgElement', canvas: 'canvas', markup: 'svgMarkup' }[source];
+        const entries = Object.entries(o).filter(([k, v]) => !(k === 'type' && v === 'image/png'));
+        const args = entries.length
+          ? `, {\n${entries.map(([k, v]) => `  ${k}: ${typeof v === 'string' ? `'${v}'` : v},`).join('\n')}\n}`
+          : '';
+        document.getElementById('code').textContent =
+          `import { toImage } from 'toimage';\n\nconst blob = await toImage(${what}${args});`;
+      }
+
+      async function convert() {
+        const o = options();
+        showCode(o);
+        try {
+          const started = performance.now();
+          const blob = await toimage.toImage(input(), o);
+          const ms = Math.round(performance.now() - started);
+          if (lastUrl) URL.revokeObjectURL(lastUrl);
+          lastUrl = URL.createObjectURL(blob);
+          const img = new Image();
+          img.src = lastUrl;
+          img.alt = 'The converted image';
+          await img.decode();
+          result.replaceChildren(img);
+          info.textContent = `${img.naturalWidth} × ${img.naturalHeight} px · ${blob.type} · ${(blob.size / 1024).toFixed(1)} kB · ${ms} ms`;
+        } catch (error) {
+          result.innerHTML = '';
+          const p = document.createElement('p');
+          p.className = 'error';
+          p.textContent = error.message;
+          result.append(p);
+          info.textContent = '';
+        }
+      }
+
+      document.getElementById('convert').addEventListener('click', convert);
+      document.getElementById('download').addEventListener('click', () => {
+        const o = options();
+        const ext = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp' }[o.type];
+        toimage.download(input(), `toimage-demo.${ext}`, o);
+      });
+      form.addEventListener('change', convert);
+      convert();
+    </script>
+  </body>
+</html>
