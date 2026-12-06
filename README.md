@@ -19,11 +19,21 @@ Any size, sharp, one call. Runs in the browser; nothing is uploaded.
 
 **SVG to PNG** · **canvas to Blob** · **resize** · **sharp at any scale** · **one script tag** · **typed**
 
-[**Live demo**](https://ckgiri.github.io/toimage/) · [Quick start](#-quick-start) · [What it handles](#-what-it-handles) · [API](#-api) · [Options](#%EF%B8%8F-options) · [HTML elements](#-html-elements) · [Script tag](#-script-tag) · [FAQ](#-faq)
+[**Live demo**](https://ckgiri.github.io/toimage/) · [Quick start](#-quick-start) · [What it handles](#-what-it-handles) · [API](#-api) · [Options](#%EF%B8%8F-options) · [HTML elements](#-html-elements) · [Script tag](#-script-tag) · [FAQ](#-faq) · [Sponsor](#-sponsors)
+
+⭐ **Star this repo** to follow new releases &nbsp;·&nbsp; 🐛 **[Found a bug?](https://github.com/ckgiri/toimage/issues/new)** &nbsp;·&nbsp; 💖 **[Sponsor the project](#-sponsors)**
 
 </div>
 
 ---
+
+## What is toimage?
+
+toimage is a small JavaScript library that turns whatever is on a web page into an image file, in the browser. Pass it an SVG, a canvas, an `<img>`, a video, a Blob or a URL and get back a PNG, JPEG or WebP at the size you want, as a data URL, a Blob or a canvas. Add [html2shot](https://github.com/ckgiri/html2shot) and it does HTML elements too. Nothing is uploaded, and there are no dependencies.
+
+## Why toimage?
+
+Turning an SVG or a canvas into a PNG sounds like one line, but in practice it's a dozen: load it into an `Image`, wait for it, size a canvas for high-density screens, draw, then wrap `toBlob`'s callback in a promise. Then the edge cases appear: an SVG without a width renders at 300×150, its web fonts are missing, an image from another site taints the canvas, a JPEG's transparent areas turn black. toimage handles all of that behind one call, so the image comes out sharp and the right size.
 
 ## 🚀 Quick start
 
@@ -214,6 +224,30 @@ No: it uses the browser's own image decoding and drawing. It's safe to import du
 
 **Text in my SVG uses the wrong font.**
 Fonts from the page are embedded for an `<svg>` on the page, when the stylesheet can be read. Stylesheets from another site without CORS can't be read, so their fonts can't be embedded; for SVG markup strings, put an `@font-face` with the font file inside the SVG's `<style>`.
+
+## 💖 Sponsors
+
+toimage is free and always will be. Sponsorships pay for the time it takes to keep it working across browsers, support more inputs and formats, and answer issues quickly.
+
+|                          | Who                                             | You get                                                                            |
+| ------------------------ | ----------------------------------------------- | ---------------------------------------------------------------------------------- |
+| ☕ **Individuals**       | Any amount, monthly or one-time                 | Our thanks, a sponsor badge on your GitHub profile, and your name in this README   |
+| 🚀 **Companies**         | Teams whose products export images with toimage | Your logo in this README, with a link to your website                              |
+| 🏛️ **Founding sponsors** | The first companies to back the project         | A large logo at the top of this README and the live demo, and a say in the roadmap |
+
+**[Become a sponsor →](https://github.com/sponsors/ckgiri)**
+
+_Be the first sponsor and your logo goes right here._
+
+## 🛡️ Show your support
+
+Using toimage in your project? Add the badge:
+
+[![Images by toimage](https://img.shields.io/badge/images-toimage-c2410c)](https://github.com/ckgiri/toimage)
+
+```md
+[![Images by toimage](https://img.shields.io/badge/images-toimage-c2410c)](https://github.com/ckgiri/toimage)
+```
 
 ## 📄 License
 
