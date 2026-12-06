@@ -29,7 +29,7 @@ Any size, sharp, one call. Runs in the browser; nothing is uploaded.
 
 ## What is toimage?
 
-toimage is a small JavaScript library that turns whatever is on a web page into an image file, in the browser. Pass it an SVG, a canvas, an `<img>`, a video, a Blob or a URL and get back a PNG, JPEG or WebP at the size you want, as a data URL, a Blob or a canvas. Add [html2shot](https://github.com/ckgiri/html2shot) and it does HTML elements too. Nothing is uploaded, and there are no dependencies.
+toimage is a small JavaScript library that turns whatever is on a web page into an image file, in the browser. Pass it an SVG, a canvas, an `<img>`, a video, a Blob or a URL and get back a PNG, JPEG or WebP at the size you want, as a data URL, a Blob or a canvas. Add [html2shot](https://github.com/html2shot/html2shot) and it does HTML elements too. Nothing is uploaded, and there are no dependencies.
 
 ## Why toimage?
 
